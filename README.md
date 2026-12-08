@@ -252,7 +252,7 @@ The Renovate version to use.
 If omitted the action will use the [`default version`](./action.yml#L28) Docker tag.
 Check [the available tags on Docker Hub](https://hub.docker.com/r/renovate/renovate/tags).
 
-This sample will use `ghcr.io/renovatebot/renovate:44.222.5` image.
+This sample will use `ghcr.io/renovatebot/renovate:45.17.0` image.
 
 ```yml
 ....
@@ -265,7 +265,7 @@ jobs:
       - name: Self-hosted Renovate
         uses: step-security/renovatebot-github-action@v46
         with:
-          renovate-version: 44.222.5
+          renovate-version: 45.17.0
           token: ${{ secrets.RENOVATE_TOKEN }}
 ```
 
@@ -435,6 +435,12 @@ For example if you wish to pass through some credentials for a [host rule](https
    };
    ```
 
+### User agent
+
+By default, the Action sets [`RENOVATE_USER_AGENT`](https://docs.renovatebot.com/self-hosted-configuration/#useragent) to `Renovate/{{renovateVersion}} (https://github.com/renovatebot/github-action)`, so that operators of registries can identify traffic coming from this Action.
+
+To override it, set the `RENOVATE_USER_AGENT` environment variable on the Action step.
+
 ### Passing other environment variables
 
 There are two ways to pass additional variables through to the Renovate container:
@@ -571,7 +577,7 @@ jobs:
         with:
           configurationFile: renovate.json5
           token: ${{ secrets.RENOVATE_TOKEN }}
-          renovate-version: 44.222.5
+          renovate-version: 45.17.0
         env:
           # This enables the cache -- if this is set, it's not necessary to add it to renovate.json.
           RENOVATE_REPOSITORY_CACHE: ${{ github.event.inputs.repoCache || 'enabled' }}
