@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  RENOVATE_VERSION: 44.222.5 # renovate: datasource=docker depName=ghcr.io/renovatebot/renovate
+  RENOVATE_VERSION: 45.17.0 # renovate: datasource=docker depName=ghcr.io/renovatebot/renovate
 
 jobs:
   prepare:
@@ -23,12 +23,13 @@ jobs:
         with:
           egress-policy: audit
 
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           show-progress: false
 
       - name: 📥 Setup Node.js
-        uses: ./.github/actions/setup-node
+        uses: $/.github/actions/setup-node
         with:
           save-cache: true
 
@@ -43,14 +44,15 @@ jobs:
           egress-policy: audit
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
           show-progress: false
           filter: blob:none # we don't need all blobs, only the full tree
 
       - name: Lint commit messages
-        uses: wagoid/commitlint-github-action@b948419dd99f3fd78a6548d48f94e3df7f6bf3ed # v6.2.1
+        uses: step-security/commitlint-github-action@v6
         continue-on-error: true
 
   lint:
@@ -66,12 +68,13 @@ jobs:
           egress-policy: audit
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
+          persist-credentials: false
           show-progress: false
 
       - name: 📥 Setup Node.js
-        uses: ./.github/actions/setup-node
+        uses: $/.github/actions/setup-node
 
       - name: Lint
         run: npm run lint
@@ -88,14 +91,15 @@ jobs:
           egress-policy: audit
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
+          persist-credentials: false
           show-progress: false
 
       - name: Run zizmor
-        uses: zizmorcore/zizmor-action@45d7276c9ca790aabd705e31ca99c6185c3e76dd # v0.8.1
+        uses: step-security/zizmor-action@v0
         with:
-          version: 1.32.0
+          version: 1.33.1
 
   e2e:
     needs:
@@ -116,12 +120,13 @@ jobs:
           egress-policy: audit
 
       - name: Checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7
         with:
+          persist-credentials: false
           show-progress: false
 
       - name: 📥 Setup Node.js
-        uses: ./.github/actions/setup-node
+        uses: $/.github/actions/setup-node
 
       - name: Build
         run: npm run build
@@ -138,14 +143,14 @@ jobs:
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
 
       - name: Renovate test
-        uses: ./
+        uses: ./ # zizmor: ignore[self-repository] tests the action built in the workspace
         env:
           LOG_LEVEL: debug
         with:
           configurationFile: ${{ matrix.configurationFile }}
 
       - name: Renovate test with entrypoint
-        uses: ./
+        uses: ./ # zizmor: ignore[self-repository] tests the action built in the workspace
         env:
           LOG_LEVEL: debug
         with:
@@ -155,7 +160,7 @@ jobs:
           docker-user: root
 
       - name: Renovate test with image and digest
-        uses: ./
+        uses: ./ # zizmor: ignore[self-repository] tests the action built in the workspace
         env:
           LOG_LEVEL: debug
         with:
@@ -166,13 +171,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     container:
-      image: ghcr.io/renovatebot/renovate:44.222.5@sha256:8a4c49ef19bb71bedf4eaa4d1087a31a1793bd53de41478753d2d648e53eed19
+      image: ghcr.io/renovatebot/renovate:45.17.0@sha256:c41c010c288036864f38539a119f333068bc4d015ac2329b5d1e09d7e17ecca8
       # github hosted runners are running as `1001:127` (ubuntu:docker)
       options: -u 1001:0 --group-add 1000 --group-add 12021 --group-add 127
 
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@v7
         with:
+          persist-credentials: false
           show-progress: false
 
       - name: Validate Renovate configuration

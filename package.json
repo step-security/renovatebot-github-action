@@ -1,6 +1,6 @@
 {
-  "name": "renovatebot-github-action",
-  "version": "46.3.13",
+  "name": "@step-security/renovatebot-github-action",
+  "version": "48.0.2",
   "private": true,
   "description": "GitHub Action to run Renovate self-hosted.",
   "homepage": "https://github.com/step-security/renovatebot-github-action#readme",
@@ -9,6 +9,7 @@
   },
   "license": "GPL-3.0-or-later",
   "author": "step-security",
+  "publisher": "step-security",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/step-security/renovatebot-github-action.git"
@@ -27,23 +28,25 @@
   "dependencies": {
     "@actions/core": "3.0.1",
     "@actions/exec": "3.0.0",
-    "axios": "^1.18.0"
+    "axios": "^1.22.0"
   },
   "devDependencies": {
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/config-conventional": "21.3.0",
     "@containerbase/oxlint-plugin": "1.1.0",
-    "@tsconfig/node24": "24.0.5",
-    "@tsconfig/strictest": "2.0.8",
-    "@types/node": "24.19.2",
+    "@tsconfig/node24": "24.0.6",
+    "@tsconfig/strictest": "2.0.9",
+    "@types/node": "24.19.4",
     "@vercel/ncc": "^0.44.1",
-    "npm-run-all2": "9.0.4",
-    "oxfmt": "0.75.0",
-    "oxlint": "1.90.0",
-    "oxlint-tsgolint": "7.0.2005",
+    "npm-run-all2": "9.1.0",
+    "oxfmt": "0.80.0",
+    "oxlint": "1.95.0",
+    "oxlint-tsgolint": "7.0.2009",
     "rimraf": "^6.1.4",
     "typescript": "5.9.3"
   },
   "engines": {
-    "node": ">=24.11.0"
+    "node": ">=24",
+    "npm": ">=11",
+    "pnpm": "^10.0.0"
   }
 }
