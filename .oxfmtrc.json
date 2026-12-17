@@ -2,5 +2,11 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "singleQuote": true,
   "sortPackageJson": {},
+  "ignorePatterns": ["LICENSE.md", "pnpm-lock.yaml"]
+}
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "singleQuote": true,
+  "sortPackageJson": {},
   "ignorePatterns": ["LICENSE.md", "pnpm-lock.yaml", "package-lock.json", "dist/", ".github/"]
 }
